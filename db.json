@@ -1,0 +1,77 @@
+{
+  "events": [
+    {
+      "id": "evt-1",
+      "title": "Innovación y tecnología para el futuro",
+      "description": "Conferencia sobre tendencias emergentes, inteligencia artificial y su impacto en la sociedad.",
+      "type": "conferencia",
+      "date": "2027-01-20T15:00",
+      "venue": "Auditorio Principal",
+      "capacity": 120
+    },
+    {
+      "id": "evt-2",
+      "title": "Diseño de experiencias digitales",
+      "description": "Taller práctico de investigación, prototipado y evaluación de productos digitales.",
+      "type": "taller",
+      "date": "2027-01-27T09:30",
+      "venue": "Laboratorio de Diseño 204",
+      "capacity": 35
+    },
+    {
+      "id": "evt-3",
+      "title": "Investigación interdisciplinaria",
+      "description": "Seminario para compartir metodologías y oportunidades de colaboración académica.",
+      "type": "seminario",
+      "date": "2027-02-05T11:00",
+      "venue": "Sala de Conferencias B",
+      "capacity": 60
+    },
+    {
+      "title": "Navidad ",
+      "description": ".",
+      "type": "conferencia",
+      "date": "2026-12-09T19:53",
+      "venue": "10",
+      "capacity": 50,
+      "id": "mKMHKsZ"
+    }
+  ],
+  "participants": [
+    {
+      "id": "par-1",
+      "name": "Valeria Rojas",
+      "email": "valeria.rojas@universidad.edu",
+      "role": "estudiante",
+      "code": "20241001"
+    },
+    {
+      "id": "par-2",
+      "name": "Diego Salazar",
+      "email": "diego.salazar@universidad.edu",
+      "role": "docente",
+      "code": "DOC-1042"
+    },
+    {
+      "name": "Deyvid Brayan Vasquez Rojas",
+      "email": "75874132@continental.edu.pe",
+      "role": "estudiante",
+      "code": "75874132",
+      "id": "lNgzU7P"
+    }
+  ],
+  "registrations": [
+    {
+      "id": "reg-1",
+      "eventId": "evt-1",
+      "participantId": "par-1",
+      "registeredAt": "2026-12-01T10:00:00.000Z"
+    },
+    {
+      "eventId": "mKMHKsZ",
+      "participantId": "lNgzU7P",
+      "registeredAt": "2026-12-09T00:55:17.116Z",
+      "id": "_nzyyqR"
+    }
+  ]
+}
