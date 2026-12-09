@@ -1,23 +1,9 @@
 services:
   - type: web
-    name: eventos-acad-micos-1
+    name: eventos-acad-micos-final
     runtime: node
     plan: free
     branch: main
-    buildCommand: npm install
-    startCommand: npm run server
-    healthCheckPath: /events
-
-  - type: web
-    name: eventos-acad-micos-3
-    runtime: static
-    branch: main
     buildCommand: npm install && npm run build
-    staticPublishPath: ./dist
-    envVars:
-      - key: VITE_API_URL
-        value: https://eventos-acad-micos-1.onrender.com
-    routes:
-      - type: rewrite
-        source: /*
-        destination: /index.html
+    startCommand: npm run server
+    healthCheckPath: /api/events

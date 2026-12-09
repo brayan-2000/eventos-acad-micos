@@ -25,32 +25,21 @@ Inicia la interfaz en otra terminal:
 npm run dev
 ```
 
-Abre la URL que muestra Vite (por defecto `http://localhost:5173`). La API está disponible en `http://localhost:3001`.
+Abre la URL que muestra Vite (por defecto `http://localhost:5173`). Vite reenvía las peticiones `/api` al backend local de `http://localhost:3001`.
 
 ## Despliegue en Render
 
-El archivo `render.yaml` permite configurar la API y el frontend como un Blueprint desde el repositorio. En Render, selecciona **New → Blueprint**, conecta este repositorio y revisa los servicios antes de aplicar. Los nombres del archivo coinciden con `eventos-acad-micos-1` (API) y `eventos-acad-micos-3` (frontend) para actualizar esos servicios existentes. Si tus servicios tienen otros nombres, edita `render.yaml` antes de sincronizarlo.
+El proyecto está configurado como **un solo Web Service**: Render compila React y ejecuta el servidor que sirve la web en `/` y la API bajo `/api`.
 
-La configuración equivalente, si prefieres crear los servicios manualmente, es la siguiente.
-
-### 1. API simulada (Web Service)
-
-- **Root Directory:** vacío.
-- **Build Command:** `npm install`
-- **Start Command:** `npm run server`
-- **Plan:** Free es suficiente para una demostración.
-
-Render proporciona `PORT`; `server.js` lo usa automáticamente y escucha en `0.0.0.0`. Al terminar el despliegue, copia la URL pública del servicio, por ejemplo `https://eventos-api.onrender.com`.
-
-### 2. Interfaz React (Static Site)
+El archivo `render.yaml` configura el servicio `eventos-acad-micos-final` como Blueprint. En Render, selecciona **New → Blueprint**, conecta este repositorio en la rama `main` y revisa la configuración antes de aplicarla. Si prefieres configurarlo manualmente, crea un **Web Service** con:
 
 - **Root Directory:** vacío.
 - **Build Command:** `npm install && npm run build`
-- **Publish Directory:** `dist`
-- **Environment Variable:** `VITE_API_URL` con la URL pública de la API, por ejemplo `https://eventos-api.onrender.com`.
-- No se configura Start Command para un Static Site.
+- **Start Command:** `npm run server`
+- **Plan:** Free es suficiente para una demostración.
+- No necesitas configurar `VITE_API_URL` para este despliegue: el frontend y la API comparten el mismo dominio.
 
-Configura `VITE_API_URL` antes de desplegar el Static Site: Vite incorpora esta variable durante el build. Si la cambias después, vuelve a desplegar el frontend. El valor local alternativo sigue siendo `http://localhost:3001`.
+La página se abre en la URL raíz del Web Service. La API queda disponible en `/api/events`, `/api/participants` y `/api/registrations`. Render proporciona `PORT`; `server.js` escucha en ese puerto. `VITE_API_URL` es opcional y, si se define, debe ser el origen de la API (sin ruta); el cliente agrega `/api`.
 
 `json-server` sirve como backend de demostración. En Render Free el almacenamiento del sistema de archivos es efímero; los cambios en `db.json` no deben considerarse persistentes. Para producción, reemplázalo por una API y base de datos persistentes.
 
