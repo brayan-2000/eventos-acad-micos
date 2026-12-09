@@ -27,6 +27,31 @@ npm run dev
 
 Abre la URL que muestra Vite (por defecto `http://localhost:5173`). La API está disponible en `http://localhost:3001`.
 
+## Despliegue en Render
+
+Despliega la API y el frontend como dos servicios separados desde el mismo repositorio.
+
+### 1. API simulada (Web Service)
+
+- **Root Directory:** vacío.
+- **Build Command:** `npm install`
+- **Start Command:** `npm run server`
+- **Plan:** Free es suficiente para una demostración.
+
+Render proporciona `PORT`; `server.js` lo usa automáticamente y escucha en `0.0.0.0`. Al terminar el despliegue, copia la URL pública del servicio, por ejemplo `https://eventos-api.onrender.com`.
+
+### 2. Interfaz React (Static Site)
+
+- **Root Directory:** vacío.
+- **Build Command:** `npm install && npm run build`
+- **Publish Directory:** `dist`
+- **Environment Variable:** `VITE_API_URL` con la URL pública de la API, por ejemplo `https://eventos-api.onrender.com`.
+- No se configura Start Command para un Static Site.
+
+Configura `VITE_API_URL` antes de desplegar el Static Site: Vite incorpora esta variable durante el build. Si la cambias después, vuelve a desplegar el frontend. El valor local alternativo sigue siendo `http://localhost:3001`.
+
+`json-server` sirve como backend de demostración. En Render Free el almacenamiento del sistema de archivos es efímero; los cambios en `db.json` no deben considerarse persistentes. Para producción, reemplázalo por una API y base de datos persistentes.
+
 ## Pruebas y compilación
 
 ```bash
