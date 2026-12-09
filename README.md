@@ -29,7 +29,9 @@ Abre la URL que muestra Vite (por defecto `http://localhost:5173`). La API está
 
 ## Despliegue en Render
 
-Despliega la API y el frontend como dos servicios separados desde el mismo repositorio.
+El archivo `render.yaml` permite configurar la API y el frontend como un Blueprint desde el repositorio. En Render, selecciona **New → Blueprint**, conecta este repositorio y revisa los servicios antes de aplicar. Los nombres del archivo coinciden con `eventos-acad-micos-1` (API) y `eventos-acad-micos-3` (frontend) para actualizar esos servicios existentes. Si tus servicios tienen otros nombres, edita `render.yaml` antes de sincronizarlo.
+
+La configuración equivalente, si prefieres crear los servicios manualmente, es la siguiente.
 
 ### 1. API simulada (Web Service)
 
